@@ -1,0 +1,7 @@
+/data/
+/external_data/
+/work/
+config.yml
+__pycache__/
+*.out
+*.err

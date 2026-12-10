@@ -1,0 +1,9 @@
+BII_PROJECT_ROOT=/absolute/path/to/bii-local-r-analysis
+BII_ANALYSIS_ROOT=/absolute/path/to/bii-local-r-analysis/outputs
+BII_PREDICTS_CACHE=/absolute/path/to/predicts_full.rds
+BII_ECOREGIONS_FILE=/absolute/path/to/Ecoregions2017.shp
+BII_HHLU_CLASS_ROOT=/absolute/path/to/HHLU/High_Resolution_Harmonized_Land_Use
+BII_HHLU_FRACTION_ROOT=/absolute/path/to/HHLU/Landuse_Fraction
+BII_GLCLU_ROOT=/absolute/path/to/GLCLU
+BII_WORLDPOP_ROOT=/absolute/path/to/WorldPop/raster
+BII_HII_ROOT=/absolute/path/to/HII

@@ -1,0 +1,74 @@
+project_root: ./work
+package_root: ./BII_corrected_validation
+
+inputs:
+  sites_csv: ./data/site_predictors.csv
+  targets_csv: ./data/bii_PRIMARY_reference_pools_raw.csv
+  hhlu_root: ./external_data/HHLU/Landuse_Fraction
+  hii_root: ./external_data/WCS/raster
+  glclu_root: ./external_data/GLCLU
+  worldpop_root: ./external_data/WorldPop/country_density
+
+predictors:
+  families: [HHLU, HII, GLCLU, WORLDPOP]
+  hhlu_classes: [agro, crop, past, prim, secd, urbn]
+  glclu_epochs: [2000, 2005, 2010, 2015, 2020]
+  year_min: 2001
+  year_max: 2020
+
+spatial:
+  cnn_context_km: 10
+  cnn_resolution_m: 500
+  cnn_pixels: 20
+  lmm_resolution_m: 500
+  lmm_support: one_cell_centred_on_site
+
+preparation:
+  site_chunk_size: 250
+  workers: 8
+  overwrite: false
+
+validation:
+  seed: 42
+  locked_observation_fraction: 0.225
+  locked_fraction_tolerance: 0.025
+  monte_carlo_repeats: 25
+  holdout_observation_min: 0.20
+  holdout_observation_max: 0.25
+  minimum_training_observations: 50
+  minimum_training_studies: 5
+  minimum_test_observations: 20
+  minimum_test_studies: 3
+  run_biome_transferability: true
+  exclude_biome_labels: [Missing, MULTIPLE]
+
+lmm:
+  optimizer_maxfun: 200000
+
+cnn:
+  batch_size: 512
+  workers: 0
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  max_epochs: 100
+  patience: 12
+  hidden_channels: 32
+  dropout: 0.15
+  study_embedding_dim: 8
+  study_embedding_l2: 0.001
+  normalization_max_sites: 2048
+
+slurm:
+  cpu_partition: core
+  gpu_partition: gpu
+  gpu_type: h200_mig
+  preparation_cpus: 12
+  lmm_cpus: 8
+  cnn_cpus: 8
+  cpu_memory: 96G
+  gpu_memory: 96G
+  preparation_time: "2-00:00:00"
+  split_time: "01:00:00"
+  lmm_time: "4-00:00:00"
+  cnn_time: "4-00:00:00"
+  summary_time: "04:00:00"

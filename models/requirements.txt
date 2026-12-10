@@ -1,0 +1,10 @@
+affine
+fiona
+h5py
+numpy
+pandas
+pyarrow
+pyproj
+PyYAML
+rasterio
+torch
