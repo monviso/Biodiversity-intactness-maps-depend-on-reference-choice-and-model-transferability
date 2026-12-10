@@ -10,11 +10,11 @@ to new studies and biomes.
 
 
 
-- \[Local R workflow](local-r/README.md): reference-site selection, response
+- [Local R workflow](local-r/README.md): reference-site selection, response
 
 &#x20; calculations, and sensitivity analyses.
 
-- \[Modelling workflow](models/README.md): harmonized 500-m predictors, LMM and
+- [Modelling workflow](models/README.md): harmonized 500-m predictors, LMM and
 
 &#x20; CNN validation, and mapping. The modelling analysis was originally run on
 
@@ -28,7 +28,7 @@ to new studies and biomes.
 
 The two input CSVs, data dictionary, and selected annual maps are available
 
-on Figshare: \*\*https://doi.org/10.6084/m9.figshare.35271157\*\*.
+on Figshare: **https://doi.org/10.6084/m9.figshare.35271157**.
 
 
 
