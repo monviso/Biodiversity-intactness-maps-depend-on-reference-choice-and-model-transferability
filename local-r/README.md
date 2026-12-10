@@ -1,12 +1,8 @@
 # BII reference-definition sensitivity: local R workflow
 
-This repository contains the local R workflow used to construct alternative
-primary/minimal reference pools, calculate relative abundance (RA),
-compositional similarity (Cs) and raw BII, audit reference support, and run the
-original mixed-model sensitivity analyses.
+This repository contains the local R workflow used to construct alternative primary/minimal reference pools, calculate relative abundance (RA), compositional similarity (Cs) and raw BII, audit reference support, and run the original mixed-model sensitivity analyses.
 
-The scientific calculations are unchanged from the supplied scripts. The only
-repository-level changes are portable paths, a single environment-based
+The scientific calculations are unchanged from the supplied scripts. The only repository-level changes are portable paths, a single environment-based
 configuration, installation helpers, and documentation.
 
 ## What this repository covers
@@ -22,10 +18,6 @@ configuration, installation helpers, and documentation.
 9. Evaluate biome and kingdom transfer.
 10. Produce coefficient figures and paper tables.
 
-The **final harmonized 500-m LMM/CNN validation and annual wall-to-wall
-mapping workflow is a separate HPC repository**. Keeping it separate prevents
-the historical local model code from being confused with the corrected final
-model-selection design.
 
 ## Repository layout
 
@@ -131,18 +123,4 @@ required even when only sampled-site fitting is reproduced, because CNN
 contexts are extracted from the surrounding rasters. AOI boundaries are needed
 only for wall-to-wall mapping.
 
-## Reproducibility notes
 
-- Keep study-level splits and random seeds under version control.
-- Do not commit raw rasters, caches, model checkpoints, tiles, logs, or maps.
-- Record source-product versions, download dates, checksums, and licences.
-- The final corrected LMM/CNN workflow must select predictor configurations on
-  development data only and evaluate the locked studies exactly once.
-- Biome transferability must be recomputed using the final selected model and
-  the same 500-m predictor representation used during training.
-
-## Citation and licence
-
-Add the manuscript citation, Figshare DOI, GitHub release DOI, and an explicit
-software licence before public release. Data remain governed by the licences
-of PREDICTS and each predictor product.
